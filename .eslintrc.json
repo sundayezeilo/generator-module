@@ -1,6 +1,6 @@
 {
 	"env": {
-		"browser": true,
+		"node": true,
 		"es2021": true
 	},
 	"extends": [
@@ -20,7 +20,7 @@
 		"prettier"
 	],
 	"rules": {
-		"eslint/no-magic-numbers": 1,
+		"no-magic-numbers": 0,
 		"no-console": 1,       // warning
 		"prettier/prettier": 2 // error
 	}

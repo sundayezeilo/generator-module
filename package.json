@@ -1,29 +1,69 @@
 {
-  "name": "generator-module",
+  "name": "sequential-integer-generator",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "A small, dependency-free sequential integer id generator with configurable start/step/end bounds.",
+  "type": "commonjs",
+  "main": "./build/index.js",
+  "module": "./build/index.mjs",
+  "types": "./build/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./build/index.d.ts",
+      "import": "./build/index.mjs",
+      "require": "./build/index.js"
+    }
+  },
+  "files": [
+    "build",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=16"
+  },
   "scripts": {
     "lint": "eslint . --ext .ts",
-    "build": "rm -rf ./build && tsc",
+    "typecheck": "tsc --noEmit",
+    "build": "rm -rf ./build && tsup",
     "test": "jest --no-cache --coverage",
-    "format": "prettier --config .prettierrc 'app/**/*.ts' --write"
+    "format": "prettier --config .prettierrc 'src/**/*.ts' --write",
+    "prepublishOnly": "npm run lint && npm run typecheck && npm test && npm run build"
   },
   "jest": {
     "preset": "ts-jest",
-    "testEnvironment": "node"
+    "testEnvironment": "node",
+    "roots": [
+      "<rootDir>/src"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "branches": 100,
+        "functions": 100,
+        "lines": 100,
+        "statements": 100
+      }
+    }
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ezeilo-su/generator-module.git"
+    "url": "git+https://github.com/sundayezeilo/generator-module.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "keywords": [
+    "sequential",
+    "integer",
+    "id",
+    "id-generator",
+    "generator",
+    "typescript"
+  ],
+  "author": "sundayezeilo <ezeilo.su@gmail.com>",
+  "license": "MIT",
   "bugs": {
-    "url": "https://github.com/ezeilo-su/generator-module/issues"
+    "url": "https://github.com/sundayezeilo/generator-module/issues"
   },
-  "homepage": "https://github.com/ezeilo-su/generator-module#readme",
+  "homepage": "https://github.com/sundayezeilo/generator-module#readme",
   "devDependencies": {
     "@types/jest": "^28.1.7",
     "@typescript-eslint/eslint-plugin": "^5.33.1",
@@ -35,6 +75,7 @@
     "prettier": "^2.7.1",
     "ts-jest": "^28.0.8",
     "ts-node-dev": "^2.0.0",
+    "tsup": "^8.0.0",
     "typescript": "^4.7.4"
   }
 }

@@ -15,12 +15,15 @@ class SequentialIntegerGenerator {
 
   constructor(config?: IDGeneratorConfig) {
     const { start, end, step } = this.getConfig(config);
+    if (step <= 0) {
+      throw new Error('IDGeneratorConfig.step must be positive');
+    }
     this.generator = this.generate(start, end, step);
   }
 
   private *generate(start: number, end: number, step: number) {
-    for (let i = start; i <= end; i += step) {
-      yield i + step;
+    for (let i = start + step; i <= end; i += step) {
+      yield i;
     }
   }
 
@@ -35,9 +38,9 @@ class SequentialIntegerGenerator {
     } = SequentialIntegerGenerator.DEFAULT_CONFIG;
 
     return {
-      end: end || defaultEnd,
-      step: step || defaultStep,
-      start: start || defaultStart
+      end: end ?? defaultEnd,
+      step: step ?? defaultStep,
+      start: start ?? defaultStart
     };
   }
 
